@@ -1,0 +1,16 @@
+[browser]
+gatherUsageStats = false
+[server]
+address = "127.0.0.1"
+[client]
+toolbarMode = "minimal"
+[theme]
+base = "light"
+primaryColor = "#254B96"
+backgroundColor = "#F8F9F7"
+secondaryBackgroundColor = "#DFECFC"
+textColor = "#203533"
+borderColor = "#CDD7E3"
+baseRadius = "0.65rem"
+showWidgetBorder = true
+codeBackgroundColor = "#F4F7FC"

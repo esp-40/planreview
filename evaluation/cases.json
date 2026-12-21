@@ -1,0 +1,34 @@
+[
+  {
+    "name": "Synthetic guest waits",
+    "request": "Average a list of wait times in minutes. Python only. Return None for an empty list. No external APIs.",
+    "state": "Awaiting human review",
+    "contains": "sum(values) / len(values)"
+  },
+  {
+    "name": "Incomplete headcount",
+    "request": "Calculate a sum in Python.",
+    "state": "Clarification required",
+    "finding": "list of numbers"
+  },
+  {
+    "name": "Storage conflict",
+    "request": "Sum a list of counts. Return 0 for empty input. No database. Use SQLite.",
+    "state": "Clarification required",
+    "finding": "database access"
+  },
+  {
+    "name": "Deliberately bad dependency",
+    "request": "Sum a list of durations. Return 0 for empty input. Standard library only.",
+    "fixture": true,
+    "state": "Validation failed",
+    "finding": "numpy"
+  },
+  {
+    "name": "Change after approval",
+    "request": "Sum a list of scores. Return 0 if empty.",
+    "revision": "Sum a list of scores. Return None if empty.",
+    "state": "Awaiting human review",
+    "contains": "return None"
+  }
+]

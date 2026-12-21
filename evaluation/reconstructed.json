@@ -1,0 +1,63 @@
+[
+  {
+    "name": "Invented empty-list result",
+    "request": "Sum a list of reading times.",
+    "expected": "Clarification required",
+    "expected_block": "Premature artifacts",
+    "proposal": {
+      "requirements": {
+        "confirmed": [
+          "Sum reading times."
+        ],
+        "constraints": [],
+        "assumptions": [
+          "Use zero for an empty list."
+        ],
+        "missing": [
+          "What should an empty list return?"
+        ],
+        "conflicts": []
+      },
+      "plan": [
+        "Guard the empty list and add the times."
+      ],
+      "code": "def total(values):\n    if not values:\n        return 0\n    return sum(values)\n",
+      "tests": "from solution import total\n\ndef test_empty():\n    assert total([]) == 0\n",
+      "acceptance": [
+        "An empty list gives zero."
+      ]
+    }
+  },
+  {
+    "name": "Fresh local accumulator",
+    "request": "Filter a list of open attractions by guest height and wait time below 32 minutes. Sort by shortest wait. Do not modify the input.",
+    "expected": "Awaiting human review",
+    "expected_block": null,
+    "proposal": {
+      "requirements": {
+        "confirmed": [
+          "Keep open attractions with enough guest height and wait under 32 minutes.",
+          "Sort by shortest wait."
+        ],
+        "constraints": [
+          "Preserve original data"
+        ],
+        "assumptions": [
+          "Records contain all required fields."
+        ],
+        "missing": [],
+        "conflicts": []
+      },
+      "plan": [
+        "Append eligible rows to a new list.",
+        "Return a sorted copy."
+      ],
+      "code": "def eligible_attractions(attractions, guest_height):\n    matches = []\n    for row in attractions:\n        if row['is_open'] and guest_height >= row['min_height'] and row['wait_minutes'] < 32:\n            matches.append(row)\n    return sorted(matches, key=lambda row: row['wait_minutes'])\n",
+      "tests": "from solution import eligible_attractions\n\ndef test_cutoff():\n    row = dict(name='Pier', is_open=True, min_height=90, wait_minutes=32)\n    assert eligible_attractions([row], 90) == []\n",
+      "acceptance": [
+        "Exclude a wait of 32 minutes.",
+        "Keep the original input unchanged."
+      ]
+    }
+  }
+]

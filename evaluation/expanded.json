@@ -1,0 +1,22 @@
+[
+  {"name":"Named input","request":"Sum a list named counts. Return 0 if empty.","state":"Awaiting human review","contains":"sum(counts)"},
+  {"name":"Paraphrased total","request":"Find the total of a list of distances. If empty return zero.","state":"Awaiting human review","contains":"return sum(values)"},
+  {"name":"Paraphrased mean","request":"Compute the arithmetic mean of a list. For an empty list return None.","state":"Awaiting human review","contains":"return None"},
+  {"name":"Missing fallback","request":"Sum a list of durations.","state":"Clarification required"},
+  {"name":"Two fallbacks","request":"Sum a list. Return None if empty. Return 0 if empty.","state":"Clarification required","finding":"single empty"},
+  {"name":"Negated fallback","request":"Sum a list. Do not return 0 for an empty list.","state":"Clarification required"},
+  {"name":"Negated goal","request":"Do not average a list of prices. Return 0 if empty.","state":"Clarification required"},
+  {"name":"Ambiguous choice","request":"Average or sum a list. Return 0 if empty.","state":"Clarification required"},
+  {"name":"Outside scope","request":"Build a calendar widget.","state":"Clarification required"},
+  {"name":"Side effect","request":"Sum a list. Return 0 if empty. Email the result.","state":"Clarification required"},
+  {"name":"Approve","request":"Average a list. Return 0 if empty.","decision":true,"state":"Approved"},
+  {"name":"Reject","request":"Sum a list. Return None if empty.","decision":false,"state":"Rejected"},
+  {"name":"Strict wait","request":"Filter a list of open attractions by guest height and wait below 30 minutes. Sort by shortest wait. Do not modify the input.","state":"Awaiting human review","contains":"< 30","constraint":"Preserve original data"},
+  {"name":"Inclusive wait","request":"Return open attractions from a list by guest height with wait at most 50 minutes. Sort by shortest wait.","state":"Awaiting human review","contains":"<= 50"},
+  {"name":"Unspecified threshold","request":"Filter a list of open attractions by guest height and short waits. Sort by shortest wait.","state":"Clarification required","finding":"threshold"},
+  {"name":"Malformed JSON","request":"Sum a list. Return 0 if empty.","mock":"invalid","state":"Provider error"},
+  {"name":"Omitted library rule","request":"Sum a list. Return 0 if empty. Do not use third-party packages.","mock":"import pandas","state":"Validation failed","constraint":"Standard library only","finding":"pandas"},
+  {"name":"Omitted offline rule","request":"Sum a list. Return 0 if empty. No external APIs.","mock":"import urllib.request","state":"Validation failed","constraint":"No external APIs","finding":"urllib"},
+  {"name":"False positive variable","request":"Sum a list of invoice amounts. Return 0 if empty.","mock":"alternate","state":"Awaiting human review"},
+  {"name":"False negative dead return","request":"Sum a list. Return 0 if empty.","mock":"early","state":"Validation failed"}
+]
