@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="750" viewBox="0 0 800 750" fill="none">
+<defs>
+  <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path stroke="#9BBEEA" stroke-width="1.1" d="M26 0H0v26"/></pattern>
+  <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#80A6DC"/></pattern>
+</defs>
+<path fill="#e4effd" d="M132 186C177 72 337 39 493 87c130 40 228-3 254 137 21 116-41 202-37 288 6 160-151 217-268 174C304 636 75 753 56 568 45 459 85 299 132 186Z"/>
+<path fill="url(#grid)" opacity=".6" d="M48 150H200V370H48zM518 36H797V623H518zM190 557H610V734H190z"/>
+<path fill="url(#dots)" d="M62 518h126v156H62zM661 186h83v107h-83z"/>
+<g stroke="#5784C6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M115 578c-105 57-53 142 47 121 65-14 27-72-2-39s39 59 126 9M461 100c106 19 79-62 48-34-29 26 39 48 89 18" stroke-width="1.7" stroke-dasharray="5 7"/>
+  <path d="M98 103h16m-8-8v16m605 389h15m-7.5-7v14m-210 173h13m-6.5-6v12M62 293h12m-6-6v12" stroke-width="1.8"/>
+  <path d="M139 59q2 16 14 17-12 2-14 17-2-15-14-17 12-1 14-17ZM707 631q1 21 18 23-17 2-18 23-3-21-19-23 16-2 19-23Z" fill="white" stroke-width="2.4"/>
+  <path d="M684 662q1 12 10 13-9 1-10 12-1-11-11-12 10-1 11-13Z" fill="#afcdf9" stroke-width="1.7"/>
+</g>
+<g transform="translate(151 13) scale(.73)" stroke="#254b96" stroke-width="2.1" stroke-linejoin="round">
+  <path fill="#fff" d="M596 53 703 17l-43 95-18-36-23 10 8-24Z"/>
+  <path fill="#bcd7fc" d="M627 62 703 17l-61 59-23 10Z"/>
+  <path d="m619 86 84-69" fill="none"/>
+</g>
+</svg>

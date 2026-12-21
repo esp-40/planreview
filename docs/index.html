@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9f7">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Emily S. Parra’s PlanReview project explores AI-assisted Python proposals, independent validation, and human review. See the workflow, evaluation findings, and research behind it.">
+  <title>PlanReview — Emily S. Parra</title>
+  <link rel="icon" href="site/assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="site/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="site/fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site/styles.css">
+  <script src="site/script.js" defer></script>
+</head>
+<body id="top">
+  <svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="paper" viewBox="0 0 24 24"><path d="M14 2H5a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8l-6-6Zm0 0v6h6M8 12h8m-8 4h6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6M4 14v6h6"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="signature" viewBox="0 0 62 44">
+      <g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M24 12C34 2 18 2 10 12c-5 7 5 8 10 6C-6 25 0 47 29 25M27 37Q34 18 42 9M28 16C37 3 61 1 58 12c-3 9-21 14-23 10M11 41Q30 33 52 32"/>
+      </g>
+    </symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="byline" href="#top"><svg aria-hidden="true"><use href="#signature"/></svg>Emily S. Parra</a>
+      <button id="menu" aria-controls="navigation" aria-expanded="false" hidden>Menu<span aria-hidden="true"></span></button>
+      <nav id="navigation" aria-label="Main">
+        <a href="#project">Project</a>
+        <a href="#demo">Demo</a>
+        <a href="#engineering">Engineering</a>
+        <a href="#research">Research</a>
+        <a href="#about">About</a>
+        <a class="github" href="https://github.com/esp-40/planreview">GitHub <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap intro">
+        <div class="hero-copy">
+          <p class="eyebrow">Emily S. Parra</p>
+          <p class="studies">Mechanical Engineering · Math Minor <span>·</span> Duke University</p>
+          <h1 id="title"><img width="56" height="58" src="site/assets/mark.svg" alt="">PlanReview</h1>
+          <p class="tagline">From human intent to <span>reviewable software.<svg viewBox="0 0 320 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 11Q120 -2 317 8M80 11Q218 4 299 11"/></svg></span></p>
+          <p class="lead">I built PlanReview to help people turn a request into Python code they can review. It shows what the AI assumed, checks for conflicting instructions, and asks for approval before export.</p>
+          <div class="actions">
+            <a class="button primary" href="#demo">Watch the Demo <svg class="icon down" aria-hidden="true"><use href="#next"/></svg></a>
+            <a class="button" href="site/portfolio/Emily_Parra_Technical_Portfolio.pdf"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg>View Technical Portfolio (PDF)</a>
+          </div>
+          <a class="link" href="https://github.com/esp-40/planreview">Explore GitHub Repository <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+        <div class="hero-art">
+          <img class="draft" src="site/assets/flight.svg" alt="">
+          <a class="browser shot" href="screenshots/proposal.png" aria-label="Enlarge the PlanReview proposal screenshot">
+            <span class="chrome" aria-hidden="true"><i></i><span>PlanReview</span><svg class="icon"><use href="#expand"/></svg></span>
+            <img src="screenshots/proposal.png" width="1110" height="875" fetchpriority="high" alt="A wait-time proposal ready for review, with confirmed requirements beside an implementation plan and a validation checklist below.">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="project" class="wrap section motivation" aria-labelledby="why">
+      <div>
+        <p class="eyebrow">The project</p>
+        <h2 id="why">Why I built PlanReview</h2>
+        <img src="site/assets/idea.svg" width="416" height="222" loading="lazy" alt="">
+      </div>
+      <div class="prose">
+        <p>At Texas A&amp;M, I worked on an agent that turned research questions into simulation plans. In one test, the agent treated “unrelaxed” as an instruction to change a copper structure. The researcher was describing the starting point for a calculation of lattice vibrations. That made me wonder how easily the same thing could happen when asking AI to write code.</p>
+        <p class="pull">If an attraction shows a zero-minute wait, can you walk right on, or is the wait time missing?</p>
+        <p>That distinction matters to someone deciding where to go next. I wanted users to see how a model interpreted their request, catch assumptions like this one, and revise the proposal before using the code.</p>
+      </div>
+    </section>
+
+    <section class="demo" id="demo" aria-labelledby="demotitle">
+      <div class="wrap watch">
+        <div>
+          <p class="eyebrow">Narrated demonstration</p>
+          <h2 id="demotitle">See PlanReview in Action</h2>
+          <p>Walk through a live AI-generated proposal, explore how PlanReview handles conflicting requirements, and see how two unexpected testing outcomes informed improvements to the application.</p>
+          <a class="link" href="#workflow">Explore the workflow <svg class="icon down" aria-hidden="true"><use href="#next"/></svg></a>
+        </div>
+        <div>
+          <iframe class="media" id="media" hidden loading="lazy"
+            title="PlanReview technical demonstration narrated by Emily S. Parra"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+          <div class="caption-row">
+            <a id="media-link" href="https://youtu.be/k8tVzYIOQ3g">Watch on YouTube <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+            <a href="https://github.com/esp-40/planreview/tree/main/docs/screenshots">All screenshots <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="wrap section" aria-labelledby="how">
+      <p class="eyebrow">Inside the application</p>
+      <h2 id="how">How it works</h2>
+      <ol class="steps" aria-label="Workflow stages">
+        <li><a href="#request"><span>01</span>Request</a></li>
+        <li><a href="#requirements"><span>02</span>Requirements</a></li>
+        <li><a href="#validation"><span>03</span>Validation</a></li>
+        <li><a href="#review"><span>04</span>Review</a></li>
+        <li><a href="#export"><span>05</span>Export</a></li>
+      </ol>
+      <div class="panels">
+        <div id="request" class="stage">
+          <div>
+            <h3>Request</h3>
+            <p>Describe the desired functionality, inputs, and constraints in natural language.</p>
+            <p>For the guest wait-time example, the request specifies a list, an average, and what to return if the list is empty.</p>
+          </div>
+          <a class="shot example initial" href="screenshots/initial.png" aria-label="Enlarge request screenshot">
+            <img loading="lazy" src="screenshots/initial.png" alt="Local demo editor with a sample wait-time request.">
+            <span class="magnify"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+          </a>
+        </div>
+        <div id="requirements" class="stage">
+          <div>
+            <h3>Requirements</h3>
+            <p>Identify explicit requirements, constraints, assumptions, and unresolved decisions.</p>
+            <p>What if the request asks for NumPy and also forbids third-party packages? PlanReview flags the conflict and asks the user to choose.</p>
+          </div>
+          <a class="shot example conflict" href="screenshots/conflict.png" aria-label="Enlarge requirements screenshot">
+            <img loading="lazy" src="screenshots/conflict.png" alt="Conflicting requirements for NumPy and the standard library, with a Try again button.">
+            <span class="magnify"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+          </a>
+        </div>
+        <div id="validation" class="stage">
+          <div>
+            <h3>Validation</h3>
+            <p>Independently inspect supported requirements, Python syntax, and potential constraint violations.</p>
+            <p>The checklist separates the checks that passed from the questions a human still needs to answer. The app never runs the proposed code or tests.</p>
+          </div>
+          <a class="shot example proposal" href="screenshots/proposal.png" aria-label="Enlarge validation screenshot">
+            <img loading="lazy" src="screenshots/proposal.png" alt="Validation checklist with Passed, Human review, and Not verified findings.">
+            <span class="magnify"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+          </a>
+        </div>
+        <div id="review" class="stage">
+          <div>
+            <h3>Review</h3>
+            <p>Evaluate the proposed implementation, unit tests, acceptance criteria, and identified limitations.</p>
+            <p>Here, I changed the empty-list result from zero to <code>None</code>. The comparison shows how both the requirement and the return statement changed.</p>
+          </div>
+          <a class="shot example history" href="screenshots/history.png" aria-label="Enlarge review screenshot">
+            <img loading="lazy" src="screenshots/history.png" alt="Revision history showing a change from return 0 to return None and the superseded approval.">
+            <span class="magnify"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+          </a>
+        </div>
+        <div id="export" class="stage">
+          <div>
+            <h3>Export</h3>
+            <p>Approve a specific revision before exporting its proposed implementation and structured review record.</p>
+            <p>The ZIP includes the proposed Python file, its tests, and a JSON review record. Editing the request clears approval and disables export.</p>
+          </div>
+          <a class="shot example approved" href="screenshots/approved.png" aria-label="Enlarge export screenshot">
+            <img loading="lazy" src="screenshots/approved.png" alt="An approved wait-time proposal with the Export approved ZIP control enabled.">
+            <span class="magnify"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+          </a>
+        </div>
+      </div>
+      <div class="under">
+        <div><h3>Two ways to generate a proposal</h3><p>Deterministic local templates make the demo reproducible. Optional OpenAI API integration supports AI-assisted generation. Both modes share the same independent validation and human approval workflow.</p></div>
+        <div><h3>Under the hood</h3><p>Python and Streamlit power the app. Pydantic defines the JSON proposal structure. The validator inspects Python abstract syntax trees (ASTs), and pytest exercises the application’s behavior.</p>
+          <a class="link" href="https://github.com/esp-40/planreview/blob/main/docs/architecture.md">Architecture and safeguards <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cases" id="engineering" aria-labelledby="learning">
+      <div class="wrap section">
+        <p class="eyebrow">Engineering notes</p>
+        <h2 id="learning">What I learned from testing</h2>
+        <article class="finding">
+          <div>
+            <p class="number">Case study 01</p>
+            <h3>When generated tests reinforce an unsupported assumption</h3>
+            <p>During one live evaluation, the model recognized that the user hadn’t specified how a function should handle an empty list. It nevertheless assumed the result should be zero and wrote both an implementation and unit tests based on that assumption.</p>
+            <p>The code and tests agreed with each other. Neither could tell me whether the user wanted zero. PlanReview independently identified the unresolved requirement and blocked approval.</p>
+          </div>
+          <figure class="trace">
+            <figcaption>Tracing the decision</figcaption>
+            <dl>
+              <div><dt>Original request</dt><dd>“Sum a list of points.”</dd></div>
+              <div><dt>Assumed behavior</dt><dd>Return <code>0</code> for an empty list.</dd></div>
+              <div><dt>Clarification required</dt><dd>What should happen when the list is empty?</dd></div>
+            </dl>
+          </figure>
+        </article>
+        <article class="finding">
+          <div>
+            <p class="number">Case study 02</p>
+            <h3>When the validator itself was wrong</h3>
+            <p>An early version of PlanReview rejected an implementation that preserved the user’s input by creating a new list. The validator had detected an <code>append</code> operation without considering which object it modified.</p>
+            <p>With Codex, I revised the AST-based check to distinguish clearly independent local lists from potential references to the input. Appending a row to a new list can pass. Modifying the row itself can still change the original data.</p>
+          </div>
+          <figure class="replay">
+            <figcaption>Local list · Illustrative excerpt</figcaption>
+            <pre><code>eligible <span>=</span> []
+eligible.<span>append</span>(row)</code></pre>
+            <div class="delta">
+              <strong>3/5 <span class="sr-only">to</span> <svg class="icon" aria-hidden="true"><use href="#next"/></svg> 4/5</strong>
+              <p>Workflow matches in offline replay. I replayed the same five captured proposals without changing the model outputs. Only the filter’s outcome changed.</p>
+            </div>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section results" aria-labelledby="evaluation">
+      <p class="eyebrow">Evidence and limitations</p>
+      <h2 id="evaluation">Evaluating PlanReview</h2>
+      <dl class="metrics">
+        <div><dt>Automated development tests passed</dt><dd>200</dd></div>
+        <div><dt>Distinct requests in the latest paired live evaluation</dt><dd>10</dd></div>
+        <div><dt>Expected workflow outcomes matched</dt><dd>8/10</dd></div>
+        <div><dt>Observed incomplete proposals blocked</dt><dd>2/2</dd></div>
+      </dl>
+      <div class="compare">
+        <table>
+          <caption>Workflow agreement by experiment</caption>
+          <thead><tr><th scope="col">Experiment</th><th scope="col">Matches</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Original live baseline</th><td>3/5</td></tr>
+            <tr class="offline"><th scope="row">Offline replay of original proposals</th><td>4/5</td></tr>
+            <tr><th scope="row">Revised original live evaluation</th><td>4/5</td></tr>
+            <tr><th scope="row">Earlier supplementary live evaluation</th><td>5/5</td></tr>
+            <tr><th scope="row">Latest supplementary live evaluation</th><td>4/5</td></tr>
+          </tbody>
+        </table>
+        <div>
+          <h3>How to read the results</h3>
+          <p>A workflow match means the request reached the expected review stage. The latest run of each suite counts once. All four ambiguous or conflicting requests reached clarification, and four of six fully specified requests reached human review.</p>
+          <p>The sample is small and uses synthetic prompts. Workflow agreement doesn’t establish functional correctness, and static validation can’t establish runtime safety. Repeated model requests can produce different results. I tested the latest changes to the model instructions offline only.</p>
+          <a class="link" href="https://github.com/esp-40/planreview/blob/main/docs/evaluation.md">Full evaluation methodology <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="research" id="research" aria-labelledby="materials">
+      <div class="wrap section">
+        <p class="eyebrow">Research background</p>
+        <h2 id="materials">From materials science to software engineering</h2>
+        <div class="research-body">
+          <div>
+            <p>During my NSF Research Experience for Undergraduates at Texas A&amp;M University, I developed a planning agent for MaterialsFramework, a materials science software package developed by my research mentor.</p>
+            <p>The project explored how knowledge graphs, structured workflows, and human approval mechanisms could help researchers translate natural-language requests into computational simulation plans.</p>
+            <p>My experience investigating ambiguous requests, preserving constraints, and evaluating planning behavior directly influenced the development of PlanReview.</p>
+          </div>
+          <div class="bench">
+            <h3>Planning benchmarks</h3>
+            <div class="months"><span>July <strong>49</strong></span><svg class="icon" aria-hidden="true"><use href="#next"/></svg><span>December <strong>73</strong></span></div>
+            <p>I expanded the active JSON planning benchmarks from 49 to 73. They checked which steps the planner selected. Scientific simulations ran separately.</p>
+            <p>I presented this work at an undergraduate research symposium.</p>
+          </div>
+        </div>
+        <figure class="process">
+          <figcaption>How the research agent built a plan</figcaption>
+          <ol><li>Research request</li><li>Intent and constraint interpretation</li><li>Knowledge graph retrieval</li><li>Structured simulation plan</li><li>Human review with LangGraph</li></ol>
+        </figure>
+      </div>
+    </section>
+    <section class="wrap section about" id="about" aria-labelledby="me">
+      <div>
+        <p class="eyebrow">Emily S. Parra</p>
+        <h2 id="me">About me</h2>
+        <p class="pull">I’m Emily, a mechanical engineering student at Duke University pursuing a minor in mathematics.</p>
+        <p>I’ve always enjoyed the combination of analytical thinking and creativity that engineering allows me to explore. Growing up, I loved making things. What initially drew me to engineering was the opportunity to use that creativity to solve problems that could improve someone’s experience or quality of life.</p>
+        <p>For PlanReview, I defined the requirements, designed the review flow, and ran the live evaluations. I used Codex to help implement and debug the app, write tests, and document the project.</p>
+      </div>
+      <img src="site/assets/drawing.svg" width="460" height="370" alt="" loading="lazy">
+    </section>
+
+    <section class="portfolio" id="portfolio" aria-labelledby="pdf">
+      <div class="wrap portfolio-body">
+        <a class="cover" href="site/portfolio/Emily_Parra_Technical_Portfolio.pdf" aria-label="Open the three-page technical portfolio PDF">
+          <img src="site/assets/portfolio-cover.png" width="792" height="1024" alt="First page of Emily’s portfolio, featuring a PlanReview wait-time example." loading="lazy">
+        </a>
+        <div>
+          <p class="eyebrow">PDF · 3 pages · 625 KB</p>
+          <h2 id="pdf">Technical portfolio</h2>
+          <p>Take a closer look at the wait-time example, the validator correction, and the materials science research that shaped my approach.</p>
+          <div class="actions">
+            <a class="button primary" href="site/portfolio/Emily_Parra_Technical_Portfolio.pdf">View technical portfolio <svg class="icon" aria-hidden="true"><use href="#next"/></svg></a>
+            <a class="button" href="site/portfolio/Emily_Parra_Technical_Portfolio.pdf" download="Emily_Parra_Technical_Portfolio.pdf"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download PDF</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div>
+        <a class="byline" href="#top"><svg aria-hidden="true"><use href="#signature"/></svg>Emily S. Parra</a>
+        <p>Mechanical Engineering · Math Minor<br>Duke University</p>
+      </div>
+      <div>
+        <h2>Resources</h2>
+        <a href="https://github.com/esp-40/planreview">GitHub repository</a>
+        <a href="https://github.com/esp-40/planreview/blob/main/docs/architecture.md">Architecture and safeguards</a>
+        <a href="https://github.com/esp-40/planreview/blob/main/docs/evaluation.md">Evaluation and findings</a>
+        <a href="https://github.com/esp-40/planreview/blob/main/docs/live.md">Optional AI mode</a>
+        <a href="site/portfolio/Emily_Parra_Technical_Portfolio.pdf">Technical portfolio (PDF)</a>
+      </div>
+      <div>
+        <h2>Get in touch</h2>
+        <a href="mailto:esp40@duke.edu">esp40@duke.edu</a>
+        <a href="https://www.linkedin.com/in/emily-parra-meche/">LinkedIn <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+      <a class="back" href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#next"/></svg></a>
+    </div>
+  </footer>
+  <dialog id="viewer" aria-labelledby="image-name">
+    <div class="viewer-bar">
+      <span id="image-name"></span>
+      <button type="button" aria-label="Close screenshot" autofocus><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
+    </div>
+    <div class="zoom-area" tabindex="0" aria-label="Enlarged screenshot" role="region"><img alt=""></div>
+  </dialog>
+</body>
+</html>

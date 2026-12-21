@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 370" fill="none" stroke="#254B96" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <pattern width="16" height="16" id="squares" patternUnits="userSpaceOnUse"><path d="M16 0H0v16" stroke-width="1" stroke="#BCD5F6"/></pattern>
+    <g id="tick" stroke-width="1.3"><path d="M0 0v-15m10 15v-8m10 8v-8m10 8v-8m10 8v-8"/></g>
+  </defs>
+  <path d="M99 53Q216-12 352 53c100 48 79 234-12 273-96 41-219 24-270-35S12 100 99 53" fill="#E9F2FE" stroke="none"/>
+  <g transform="rotate(-8 225 180)">
+    <rect x="90" y="60" width="264" height="249" rx="3" fill="#B6D3F5"/>
+    <rect x="98" y="52" width="264" height="249" rx="3" fill="#fff"/>
+    <path fill="url(#squares)" stroke="none" d="M115 69h230v215H115z"/>
+    <g transform="translate(221 165)">
+      <circle r="83" stroke="#6D96CF" stroke-dasharray="4 6"/>
+      <path d="M-103 0h207M0-101v199" stroke="#6D96CF" stroke-width="1.2"/>
+      <path d="M-11-69h22l4 15 15 7 14-8 14 16-9 13 6 15 15 3v20l-15 4-7 15 8 13-16 15-12-10-14 6-4 16h-21l-4-16-15-6-13 8-15-16 9-13-6-15-15-4v-21l16-3 6-15-9-13 16-15 13 9 14-6Z" fill="#DFECFC"/>
+      <circle r="35" fill="white"/><circle r="22" fill="#BAD5F9"/><circle r="7" fill="white"/>
+    </g>
+    <path d="M309 101h28m-28 10h21M128 260h48m-48 10h24" stroke-width="1.4"/>
+  </g>
+  <g transform="rotate(12 177 274)">
+    <rect x="44" y="260" width="261" height="37" rx="3" fill="white"/>
+    <use href="#tick" x="57" y="297"/><use href="#tick" x="107" y="297"/><use href="#tick" x="157" y="297"/><use href="#tick" x="207" y="297"/><use href="#tick" x="257" y="297"/>
+  </g>
+  <g transform="translate(362 85) rotate(32)">
+    <path fill="#fff" d="M0-21q0-9 11-9t11 9v176l-11 32-11-32Z"/>
+    <path fill="#83ACE8" d="M0 0h22v155H0Z"/><path d="M6 0v155m10 0V0M0-10h22M8 177h6"/>
+  </g>
+  <path d="M43 165h19m-9-10v20M377 249h21m-11-10v22M312 13q0 13 11 14-11 1-11 14-1-13-12-14 11-1 12-14Z" stroke="#6D96CF"/>
+</svg>
